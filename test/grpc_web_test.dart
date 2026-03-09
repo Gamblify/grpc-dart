@@ -40,7 +40,7 @@ void main() {
   // server (written in Dart) via gRPC-web protocol through a third party
   // gRPC-web proxy.
   test('gRPC-web echo test', () async {
-    final channel = GrpcWebClientChannel.xhr(server.grpcUri);
+    final channel = WebClientChannel.web(server.grpcUri);
     final service = EchoServiceClient(channel);
 
     const testMessage = 'hello from gRPC-web';
@@ -75,7 +75,7 @@ void main() {
   // Verify that terminate does not cause an exception when terminating
   // channel with multiple active requests.
   test('terminate works', () async {
-    final channel = GrpcWebClientChannel.xhr(server.grpcUri);
+    final channel = WebClientChannel.web(server.grpcUri);
     final service = EchoServiceClient(channel);
 
     const testMessage = 'hello from gRPC-web';
@@ -125,7 +125,7 @@ void main() {
 
   // Verify that stream cancellation does not cause an exception
   test('stream cancellation works', () async {
-    final channel = GrpcWebClientChannel.xhr(server.grpcUri);
+    final channel = WebClientChannel.web(server.grpcUri);
     final service = EchoServiceClient(channel);
 
     const testMessage = 'hello from gRPC-web';
@@ -167,7 +167,7 @@ void main() {
     // with different errors based on the [EchoRequest.message] value.
     // See [startHttpServer] in [grpc_web_server.dart] for the server part.
     test('invalid response: ${entry.key}', () async {
-      final channel = GrpcWebClientChannel.xhr(server.httpUri);
+      final channel = WebClientChannel.web(server.httpUri);
       final service = EchoServiceClient(
         channel,
         options: WebCallOptions(bypassCorsPreflight: true),

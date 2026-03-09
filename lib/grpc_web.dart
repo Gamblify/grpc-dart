@@ -15,6 +15,6 @@
 
 export 'src/client/call.dart' show WebCallOptions;
 
-export 'src/client/web_channel.dart' show GrpcWebClientChannel;
+export 'src/client/web_channel.dart' show WebClientChannel;
 
 export 'src/shared/api.dart';

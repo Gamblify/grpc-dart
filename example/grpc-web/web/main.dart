@@ -18,7 +18,7 @@ import 'package:grpc_web/src/generated/echo.pbgrpc.dart';
 import 'package:web/web.dart';
 
 void main() {
-  final channel = GrpcWebClientChannel.xhr(Uri.parse('http://localhost:8080'));
+  final channel = WebClientChannel.web(Uri.parse('http://localhost:8080'));
   final service = EchoServiceClient(channel);
   final app = EchoApp(service);
 

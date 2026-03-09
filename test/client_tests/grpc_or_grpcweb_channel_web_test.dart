@@ -29,8 +29,8 @@ void main() {
       port: port,
       transportSecure: true,
     );
-    expect(channel is GrpcWebClientChannel, isTrue);
-    final webChannel = channel as GrpcWebClientChannel;
+    expect(channel is WebClientChannel, isTrue);
+    final webChannel = channel as WebClientChannel;
     expect(
       webChannel.uri,
       equals(Uri(host: host, port: port, scheme: 'https')),

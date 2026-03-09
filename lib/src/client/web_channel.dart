@@ -15,16 +15,26 @@
 
 import 'channel.dart';
 import 'connection.dart';
+import 'transport/webtransport_transport.dart';
 import 'transport/xhr_transport.dart';
 
-/// A channel to a grpc-web endpoint.
-class GrpcWebClientChannel extends ClientChannelBase {
+/// A channel to either a grpc-web or regular grpc (through WebTransport) endpoint.
+class WebClientChannel extends ClientChannelBase {
   final Uri uri;
+  final bool grpcWeb;
 
-  GrpcWebClientChannel.xhr(this.uri, {super.channelShutdownHandler});
+  WebClientChannel.web(
+    this.uri, {
+    super.channelShutdownHandler,
+    this.grpcWeb = true,
+  });
 
   @override
   ClientConnection createConnection() {
-    return XhrClientConnection(uri);
+    if (grpcWeb) {
+      return XhrClientConnection(uri);
+    } else {
+      return WebTransportClientConnection(uri);
+    }
   }
 }

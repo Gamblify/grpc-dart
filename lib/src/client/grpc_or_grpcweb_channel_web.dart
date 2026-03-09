@@ -16,7 +16,7 @@
 import 'options.dart';
 import 'web_channel.dart';
 
-class GrpcOrGrpcWebClientChannelInternal extends GrpcWebClientChannel {
+class GrpcOrGrpcWebClientChannelInternal extends WebClientChannel {
   GrpcOrGrpcWebClientChannelInternal({
     required String grpcHost,
     required int grpcPort,
@@ -24,7 +24,7 @@ class GrpcOrGrpcWebClientChannelInternal extends GrpcWebClientChannel {
     required String grpcWebHost,
     required int grpcWebPort,
     required bool grpcWebTransportSecure,
-  }) : super.xhr(
+  }) : super.web(
          Uri(
            host: grpcWebHost,
            port: grpcWebPort,
@@ -36,14 +36,12 @@ class GrpcOrGrpcWebClientChannelInternal extends GrpcWebClientChannel {
     Object host, {
     required int port,
     required ChannelOptions options,
-  }) : super.xhr(
+  }) : super.web(
          Uri(
            host: host.toString(),
            port: port,
            scheme: options.credentials.isSecure ? 'https' : 'http',
          ),
-       ) {
-    // Do not silently ignore options as caller may expect them to have effects.
-    throw UnsupportedError('not supported by gRPC-web');
-  }
+         grpcWeb: false,
+       );
 }
